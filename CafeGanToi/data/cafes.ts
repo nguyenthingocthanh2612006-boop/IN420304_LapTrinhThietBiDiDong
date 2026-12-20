@@ -1,6 +1,5 @@
 import type { Cafe } from '../types';
 
-// Sample data (made up for teaching). lat/lng are around Cao Lanh so the map lesson has points nearby.
 export const CAFES: Cafe[] = [
   { id: '1', name: 'Hoa Sen Coffee', address: '12 Đường Sen', rating: 4.6, price: '₫₫', tags: ['wifi', 'yên tĩnh'], lat: 10.4602, lng: 105.6331, desc: 'Quán nhỏ yên tĩnh, hợp ngồi học bài buổi sáng.', ratingCounts: [1, 2, 6, 20, 41] },
   { id: '2', name: 'Góc Phố', address: '34 Đường Phố', rating: 4.2, price: '₫', tags: ['wifi', 'mở khuya'], lat: 10.4651, lng: 105.6389, desc: 'Mở đến khuya, nhạc nhẹ, nhiều ổ cắm.', ratingCounts: [2, 4, 12, 24, 28] },
@@ -14,5 +13,4 @@ export const CAFES: Cafe[] = [
   { id: '10', name: 'Hẻm Nhỏ', address: '2 Hẻm Nhỏ', rating: 3.9, price: '₫', tags: ['mở khuya'], lat: 10.4575, lng: 105.6440, desc: 'Quán trong hẻm, ít người biết.', ratingCounts: [4, 7, 16, 20, 15] },
 ];
 
-// Tags used by the filter chips in lesson 5
 export const TAGS: string[] = ['wifi', 'yên tĩnh', 'mở khuya', 'sân vườn'];

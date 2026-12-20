@@ -6,12 +6,10 @@ interface ProgressBarProps {
   value: number;
 }
 
-// Determinate progress: value goes from 0 to 1
 export default function ProgressBar({ value }: ProgressBarProps) {
   const anim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    // Animating width can't use the native driver
     Animated.timing(anim, { toValue: value, duration: 300, useNativeDriver: false }).start();
   }, [value, anim]);
 

@@ -7,7 +7,6 @@ interface FavoritesContextValue {
   isFavorite: (id: string) => boolean;
 }
 
-// Shared state: any screen can read and change the favorites
 const FavoritesContext = createContext<FavoritesContextValue | null>(null);
 
 export function FavoritesProvider({ children }: { children: ReactNode }) {

@@ -7,7 +7,6 @@ interface ChipProps {
   onPress: () => void;
 }
 
-// Small toggle button used for filters and sorting
 export default function Chip({ label, active, onPress }: ChipProps) {
   return (
     <Pressable onPress={onPress} style={[styles.chip, active && styles.active]}>

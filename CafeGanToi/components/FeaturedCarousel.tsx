@@ -8,7 +8,6 @@ interface FeaturedCarouselProps {
   items: Cafe[];
 }
 
-// Horizontal paging list of the best rated cafes
 export default function FeaturedCarousel({ items }: FeaturedCarouselProps) {
   const { width } = useWindowDimensions();
   const itemWidth = width - space.md * 2;

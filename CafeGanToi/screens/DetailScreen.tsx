@@ -7,7 +7,6 @@ import type { RootStackParamList } from '../types';
 type DetailProps = NativeStackScreenProps<RootStackParamList, 'Detail'>;
 
 export default function DetailScreen({ route }: DetailProps) {
-  // Read the param sent by navigation.navigate('Detail', { cafe })
   const { cafe } = route.params;
   const { isFavorite, toggle } = useFavorites();
   const liked = isFavorite(cafe.id);

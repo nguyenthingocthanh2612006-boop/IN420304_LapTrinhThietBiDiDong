@@ -6,7 +6,6 @@ interface PaginationDotsProps {
   active: number;
 }
 
-// Shows which page of a carousel is on screen
 export default function PaginationDots({ count, active }: PaginationDotsProps) {
   return (
     <View style={styles.row}>

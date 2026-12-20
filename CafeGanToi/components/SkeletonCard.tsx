@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
 import { colors, radius, space } from '../theme';
 
-// Gray placeholder with the same shape as CafeCard, pulsing while data loads
 export default function SkeletonCard() {
   const pulse = useRef(new Animated.Value(0.4)).current;
 
