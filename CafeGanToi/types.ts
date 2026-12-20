@@ -10,8 +10,19 @@ export interface Cafe {
   lat: number;
   lng: number;
   desc: string;
-
   ratingCounts: number[];
+}
+
+export interface Booking {
+  id: string;
+  cafe: Cafe;
+  name: string;
+  phone: string;
+  guests: number;
+  // ISO date string
+  when: string;
+  note: string;
+  remind: boolean;
 }
 
 export interface CafeWithDistance extends Cafe {
@@ -21,6 +32,7 @@ export interface CafeWithDistance extends Cafe {
 export type RootStackParamList = {
   Home: undefined;
   Detail: { cafe: Cafe };
+  Booking: { cafe: Cafe };
 };
 
 export type TabParamList = {
