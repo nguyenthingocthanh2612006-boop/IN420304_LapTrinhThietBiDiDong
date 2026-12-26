@@ -12,7 +12,6 @@ import type { RootStackParamList, TabParamList } from '../types';
 const Tab = createBottomTabNavigator<TabParamList>();
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
-// Stack inside the first tab: list -> detail
 function ExploreStack() {
   return (
     <Stack.Navigator>

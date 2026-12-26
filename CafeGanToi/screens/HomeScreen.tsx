@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, StyleSheet, Text, TextInput, View, } from 'react-native';
+import ActionSheet from '../components/ActionSheet';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import CafeCard from '../components/CafeCard';
 import Chip from '../components/Chip';
@@ -23,15 +24,15 @@ export default function HomeScreen({ navigation }: HomeProps) {
 
   const [cafes, setCafes] = useState<Cafe[]>([]);
   const [loading, setLoading] = useState(true); 
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState(0); 
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [sheetCafe, setSheetCafe] = useState<CafeWithDistance | null>(null); 
 
   const [query, setQuery] = useState('');
   const [tag, setTag] = useState<string | null>(null);
-  const [sortBy, setSortBy] = useState<SortBy>('rating');
+  const [sortBy, setSortBy] = useState<SortBy>('rating'); 
 
-  
   const load = useCallback(async (isRefresh = false) => {
     try {
       isRefresh ? setRefreshing(true) : setLoading(true);
@@ -103,7 +104,6 @@ export default function HomeScreen({ navigation }: HomeProps) {
 
   const header = (
     <View style={styles.header}>
-      <Text>{JSON.stringify(coords)}</Text>
       {progress < 1 && (
         <View style={{ gap: 6 }}>
           <ProgressBar value={progress} />
@@ -132,6 +132,7 @@ export default function HomeScreen({ navigation }: HomeProps) {
   );
 
   return (
+    <>
     <FlatList
       style={{ backgroundColor: colors.bg }}
       contentContainerStyle={styles.list}
@@ -143,6 +144,7 @@ export default function HomeScreen({ navigation }: HomeProps) {
           liked={isFavorite(item.id)}
           onToggleLike={() => toggle(item.id)}
           onPress={() => navigation.navigate('Detail', { cafe: item })}
+          onLongPress={() => setSheetCafe(item)}
         />
       )}
       ListHeaderComponent={header}
@@ -150,6 +152,24 @@ export default function HomeScreen({ navigation }: HomeProps) {
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => load(true)} />}
       keyboardShouldPersistTaps="handled"
     />
+    <ActionSheet
+      visible={sheetCafe !== null}
+      title={sheetCafe?.name}
+      onClose={() => setSheetCafe(null)}
+      actions={
+        sheetCafe
+          ? [
+              { label: 'Xem chi tiết', onPress: () => navigation.navigate('Detail', { cafe: sheetCafe }) },
+              { label: 'Đặt bàn', onPress: () => navigation.navigate('Booking', { cafe: sheetCafe }) },
+              {
+                label: isFavorite(sheetCafe.id) ? 'Bỏ yêu thích' : 'Thêm vào yêu thích',
+                onPress: () => toggle(sheetCafe.id),
+              },
+            ]
+          : []
+      }
+    />
+    </>
   );
 }
 
